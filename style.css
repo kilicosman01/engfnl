@@ -1,0 +1,152 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    color: #333;
+}
+
+.container {
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+    width: 90%;
+    max-width: 600px;
+    padding: 30px;
+}
+
+/* Ekran Geçişleri */
+.screen { display: none; }
+.screen.active { display: block; animation: fadeIn 0.4s ease; }
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+    color: #2c3e50;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+p {
+    text-align: center;
+    color: #7f8c8d;
+    margin-bottom: 20px;
+}
+
+.test-list {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* Butonlar */
+.btn {
+    padding: 15px 20px;
+    background: #3498db;
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 600;
+    transition: background 0.3s ease, transform 0.1s ease;
+    width: 100%;
+}
+
+.btn:hover { background: #2980b9; transform: translateY(-2px); }
+.btn:active { transform: translateY(0); }
+
+.btn-danger { background: #e74c3c; }
+.btn-danger:hover { background: #c0392b; }
+
+.hidden { display: none !important; }
+
+/* Quiz Başlığı */
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #ecf0f1;
+    font-weight: bold;
+    color: #7f8c8d;
+}
+
+.score-badge { color: #2ecc71; font-size: 16px; }
+
+#question-text {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 25px;
+    text-align: left;
+}
+
+/* Seçenekler */
+.options-container {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.option {
+    padding: 15px 20px;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: #fafafa;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-size: 16px;
+}
+
+.option:hover {
+    background: #f0f0f0;
+    border-color: #bdc3c7;
+}
+
+/* Doğru ve Yanlış Durumları */
+.option.correct {
+    background: #d5f5e3;
+    border-color: #2ecc71;
+    color: #27ae60;
+    font-weight: bold;
+}
+
+.option.wrong {
+    background: #fadbd8;
+    border-color: #e74c3c;
+    color: #c0392b;
+    font-weight: bold;
+    text-decoration: line-through;
+}
+
+.option.disabled {
+    pointer-events: none;
+}
+
+.actions { margin-top: 25px; }
+
+/* Sonuç Ekranı */
+.score-display {
+    font-size: 28px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin: 20px 0 30px;
+}
+
+.result-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
